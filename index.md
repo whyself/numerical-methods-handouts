@@ -32,7 +32,7 @@ features:
   - title: M6 随机游走与谱图论
     details: 覆盖 L10–L11 与 A6 Q1–Q4（4 题全解）：马尔可夫链与 Lazy Random Walk、邻接矩阵谱与独立数下界、归一化拉普拉斯 1D/2D 谱图嵌入、环图混合时间、拉普拉斯多项式伪逆与连通分量还原。配 2 支 Manim 动画 + 4 个交互实验室。
     link: /modules/m6-spectral-graph
----
   - title: M7 等效电阻与线性规划
     details: 第七次作业的两道不计分练习。用单位电流与电势最大值原理证明等效电阻的三角不等式，再用线性规划拟合直线。可动手切换电阻支路、调整直线斜率与截距。
     link: /modules/m7-resistance-lp
+---
