@@ -534,6 +534,8 @@ $$U := [\,u_1, \; u_2, \; \dots, \; u_m\,] \in \mathbb{R}^{n \times m},$$
 
 ---
 
+在 [A7 Q1 · 等效电阻的三角不等式](/modules/m7-resistance-lp#hw7-q1) 中，我们会把 $L^\dagger$ 用到电路里，求单位电流产生的电势差。
+
 ## ★ 本章考前速记
 
 :::: recap

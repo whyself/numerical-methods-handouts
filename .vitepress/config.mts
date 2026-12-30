@@ -35,7 +35,7 @@ function parseTitle(info: string, md: any) {
 export default defineConfig({
   lang: 'zh-CN',
   title: '计算方法可视化讲义',
-  description: '南京大学《计算方法 (Fall 2026)》· 几何直觉 · 交互实验 · A1–A6 作业母题全解',
+  description: '南京大学《计算方法 (Fall 2026)》· 几何直觉 · 交互实验 · A1–A7 作业母题全解',
   base: process.env.VITEPRESS_BASE || '/',
   cleanUrls: true,
   srcExclude: ['AUTHORING.md', 'README.md', 'VIDEO_REFERENCES.md', 'manim/**'],
@@ -80,34 +80,36 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       {
-        text: '课程模块 (M1–M6)',
+        text: '课程模块 (M1–M7)',
         items: [
           { text: 'M1 求根与迭代收敛', link: '/modules/m1-root-finding' },
           { text: 'M2 插值、编码与最优逼近', link: '/modules/m2-interpolation-approx' },
           { text: 'M3 线性系统、投影与正交分解', link: '/modules/m3-linear-systems' },
           { text: 'M4 特征值、SVD 与矩阵分解', link: '/modules/m4-eigen-svd' },
           { text: 'M5 自动微分与共轭梯度', link: '/modules/m5-opt-ad-cg' },
-          { text: 'M6 随机游走与谱图论', link: '/modules/m6-spectral-graph' }
+          { text: 'M6 随机游走与谱图论', link: '/modules/m6-spectral-graph' },
+          { text: 'M7 等效电阻与线性规划（A7）', link: '/modules/m7-resistance-lp' }
         ]
       },
-      { text: '作业母题反查 (A1–A6)', link: '/homework/index' }
+      { text: '作业母题反查 (A1–A7)', link: '/homework/index' }
     ],
     sidebar: [
       {
-        text: '课程六大核心模块',
+        text: '课程七大核心模块',
         items: [
           { text: 'M1 求根与迭代收敛（L1 · A1–A2）', link: '/modules/m1-root-finding' },
           { text: 'M2 插值、编码与最优逼近（L2–L3 · A2–A4）', link: '/modules/m2-interpolation-approx' },
           { text: 'M3 线性系统、投影与正交分解（L4–L6 · A2–A5）', link: '/modules/m3-linear-systems' },
           { text: 'M4 特征值、SVD 与矩阵分解（L7–L9F · A4–A5）', link: '/modules/m4-eigen-svd' },
           { text: 'M5 自动微分与共轭梯度（L10F/L9 · A4–A5）', link: '/modules/m5-opt-ad-cg' },
-          { text: 'M6 随机游走与谱图论（L10–L11 · A6）', link: '/modules/m6-spectral-graph' }
+          { text: 'M6 随机游走与谱图论（L10–L11 · A6）', link: '/modules/m6-spectral-graph' },
+          { text: 'M7 等效电阻与线性规划（A7）', link: '/modules/m7-resistance-lp' }
         ]
       },
       {
         text: '历次作业母题索引',
         items: [
-          { text: 'A1–A6 全 31 题精准反查总表', link: '/homework/index' }
+          { text: 'A1–A7 全 33 题精准反查总表', link: '/homework/index' }
         ]
       }
     ],
