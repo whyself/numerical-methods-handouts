@@ -1,28 +1,24 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { qaState } from '../lib/store'
-
-const shown = ref(false)
-watch(() => qaState.version, () => { shown.value = qaState.revealed })
+import {ref, watch} from 'vue'
+import {qaState} from '../lib/store'
+const shown=ref(false)
+watch(()=>qaState.version,()=>shown.value=qaState.revealed)
 </script>
-
 <template>
-  <div class="qa" :class="{ hidden: !shown }">
-    <div class="q"><div><slot name="q" /></div></div>
-    <div class="a"><slot /></div>
-    <div v-if="!shown" class="qa-reveal"><button type="button" @click="shown = true">先想一想，再点开答案</button></div>
-  </div>
+  <section class="check">
+    <button type="button" :aria-expanded="shown" @click="shown = !shown">
+      <small>想一想</small>
+      <span><slot name="q" /></span>
+      <b>{{ shown ? '收起 −' : '看解答 +' }}</b>
+    </button>
+    <div class="answer" v-show="shown"><slot /></div>
+  </section>
 </template>
-
 <style scoped>
-.qa { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; overflow: hidden; }
-.q { padding: 10px 16px; font-weight: 600; display: flex; gap: 10px; line-height: 1.7; }
-.q::before { content: "Q"; flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: #fff; font: 700 12px/22px var(--vp-font-family-base); text-align: center; margin-top: 3px; }
-.a { border-top: 1px dashed var(--line); padding: 10px 16px 10px 48px; position: relative; }
-.a::before { content: "A"; position: absolute; left: 16px; top: 14px; width: 22px; height: 22px; border-radius: 6px; background: var(--ex); color: #fff; font: 700 12px/22px var(--vp-font-family-base); text-align: center; }
-.a :deep(> :first-child) { margin-top: 0; }
-.a :deep(> :last-child) { margin-bottom: 0; }
-.qa.hidden .a { filter: blur(6px); user-select: none; pointer-events: none; max-height: 110px; overflow: hidden; }
-.qa-reveal { display: flex; justify-content: center; padding: 8px; border-top: 1px dashed var(--line); background: var(--bg2); }
-.qa-reveal button { border: 0; background: var(--accent); color: #fff; padding: 4px 16px; border-radius: 99px; cursor: pointer; font: 600 13px var(--vp-font-family-base); }
+.check {border:1px solid var(--line);border-radius:10px;margin:24px 0;background:var(--paper);overflow:hidden}
+button{width:100%;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;color:var(--ink);font-weight:550;font-size:16px;padding:16px;line-height:1.8}
+button span{flex:1 1 220px;min-width:0}button small,button b{color:var(--ex);font-size:14px;font-weight:600}
+button:hover{background:var(--ex-bg)}button:focus-visible{outline:2px solid var(--ex);outline-offset:-3px}
+.answer{border-top:1px solid var(--line);padding:0 18px;font-size:16px}
+@media print{.answer{display:block!important}button b{display:none}}
 </style>

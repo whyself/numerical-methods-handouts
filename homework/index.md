@@ -1,79 +1,106 @@
-<div class="lec-kicker">NUMERICAL METHODS · FALL 2026</div>
+<script setup>
+import { withBase } from 'vitepress'
+</script>
 
-# 历次作业母题与考点反查总表（A1–A7）
+<div class="lec-kicker">附录 A　 /　练习</div>
 
-<p class="lead">六次计分作业共 30 道大题和 1 道附加题，第七次另有 2 道不计分练习。点击讲义链接可直接查看原题、思路、推导与变式。</p>
+# 作业与往年卷
 
-<Chips :items="['A1–A7 共 33 项', 'M1–M7 七个模块', '第七次为选做练习']" />
+七次作业的原卷和解析按题号排列。解析 PDF 共 75 页，表中标注的是 PDF 阅读器里的页码，包含封面和目录。第 2 次有一道附加题，第 7 次是课后练习。
 
-[跳到第七次作业 · 等效电阻与线性规划](#a7)
+<div class="downloads">
+  <a :href="withBase('/files/homework.pdf')" download="计算方法2026Fall_全部作业标准答案汇总.pdf">下载：七次作业解析 PDF（75 页）</a>
+  <a :href="withBase('/files/final-2024.pdf')" download="计算方法2024期末回忆卷.pdf">下载：2024 年期末回忆卷（1 页）</a>
+</div>
 
-## Homework #1（全 4 题 · 归属 M1） {#a1-a2}
+## 2024 年期末卷（回忆版） {#exam}
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A1 Q1** | 扩充复平面莫比乌斯变换 $f(z)=\frac{az+b}{cz+d}$ 不动点分类与 $f(z)=\frac{5z+1}{z+5}$ 全实轴收敛分析 | [M1 · H1 Q1 莫比乌斯不动点与迭代](/modules/m1-root-finding#hw1-q1) | `计算方法1-2026Fall.pdf` P25–32 |
-| **A1 Q2** | 扰动方程根导数 $\left.\frac{\mathrm{d}x}{\mathrm{d}\varepsilon}\right\|_{\varepsilon=0}=-\frac{p(x^*)}{f'(x^*)}$ 与 Wilkinson 多项式 $x^*=1$ vs $x^*=20$ 稳定性 | [M1 · H1 Q2 根敏感度与 Wilkinson](/modules/m1-root-finding#hw1-q2) | `计算方法1-2026Fall.pdf` P13–16, P33–34 |
-| **A1 Q3** | 双压缩映射 $f_0(x)=\frac{1}{2+x}$、$f_1(x)=\frac{1}{3+x}$ 任意二进制串混合迭代的一致指数收缩 | [M1 · H1 Q3 双压缩映射混合迭代](/modules/m1-root-finding#hw1-q3) | `计算方法1-2026Fall.pdf` P27–32 |
-| **A1 Q4** | $g'(r)=0$ 且 $\|g''(r)\|<2$ 时不动点迭代局部二次收敛的完整严谨证明 | [M1 · H1 Q4 不动点局部二次收敛](/modules/m1-root-finding#hw1-q4) | `计算方法1-2026Fall.pdf` P30–32, P37 |
+[查看回忆卷原件 · 1 页](/files/final-2024.pdf)
 
-## Homework #2（4 题 + 1 Bonus · 跨越 M1 / M2 / M3） {#a2}
+这份回忆稿记录了矩阵内积、QR 与 RQ、范数建模、独立集松弛和拉普拉斯矩阵的第二小特征值。分值和题设可能有遗漏。
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A2 Q1** | IEEE-754 硬件除法（Newton-Raphson 求 $1/a$）：无除法公式、$\varepsilon_{k+1}=-\varepsilon_k^2$、精度轮数与收敛域 | [M1 · H2 Q1 硬件除法与二次收敛](/modules/m1-root-finding#hw2-q1) | `计算方法1-2026Fall.pdf` P35–38 |
-| **A2 Q2** | 多项式导数零点与实根个数（Rolle 定理）及逐阶求导实根隔离与偶重根捕获算法 | [M1 · H2 Q2 多项式实根隔离算法](/modules/m1-root-finding#hw2-q2) | `计算方法1-2026Fall.pdf` P21–24 |
-| **A2 Q3** | Chebyshev 多项式 $T_n$ 的换基矩阵 $A\mathbf{x}=\mathbf{t}$、线性张成等价与带权内积正交基证明 | [M2 · H2 Q3 Chebyshev 换基与正交基](/modules/m2-interpolation-approx#hw2-q3) | `计算方法3-2026Fall.pdf` P8–13, P37 |
-| **A2 Q4** | 内积 $\langle f,g\rangle=\int_{-1}^1 f(x)g(x)\,dx$ 下 $\{1,x,x^2,x^3\}$ 的 Gram–Schmidt 正交化（勒让德基） | [M3 · H2 Q4 多项式 Gram–Schmidt](/modules/m3-linear-systems#hw2-q4) | `计算方法4-2026Fall.pdf` P17–18, P26–30 |
-| **A2 Bonus** | 有限域 $\mathrm{GF}(p)$ 上至多 $k$ 处符号错误的检错码方案构造与最优冗余下界（Singleton 界） | [M2 · H2 Bonus 有限域检错码](/modules/m2-interpolation-approx#hw2-bonus) | `计算方法2-2026Fall.pdf` P22–28 |
+::: warn [题设辨析] 最大独立集的整数松弛
+回忆稿要求证明整数规划和松弛后的最优值相等。对一般图，这句话缺少条件。三角形上每个点都取 $1/2$，满足每条边两端之和不超过 1，目标值为 $3/2$，但最多只能选一个点。复习时请先检查图的类型和约束，再看[线性规划与对偶](/read/13-lp)。
+:::
 
-## Homework #3（全 4 题 · 跨越 M2 / M3） {#a3-a4}
+## 第 1 次　求根与误差 {#a1}
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A3 Q1** | Chebyshev 多项式基底参数拟合翻译为标准最小二乘问题 $\arg\min\|A\mathbf{x}-\mathbf{b}\|_2$ | [M3 · H3 Q1 Chebyshev 最小二乘建模](/modules/m3-linear-systems#hw3-q1) | `计算方法3` P28–31；`计算方法4` P3–7 |
-| **A3 Q2** | 行满秩矩阵 $AA^\top$ 可逆与右伪逆 $A^\dagger$、最小 2-范数解、$\|x\|_p\to\|x\|_\infty$ 与范数等价 | [M3 · H3 Q2 右伪逆与向量范数等价](/modules/m3-linear-systems#hw3-q2) | `计算方法4-2026Fall.pdf` P22–23, P37–38 |
-| **A3 Q3** | 有限域 $\bmod 5$ 意义下的快速傅里叶变换（$\omega=3$ 求值、逆变换还原与多项式乘法） | [M3 · H3 Q3 模 5 FFT 与多项式乘法](/modules/m3-linear-systems#hw3-q3) | `计算方法5-2026Fall.pdf` P6–28 |
-| **A3 Q4** | Chebyshev 加权内积下最小化 $\|T_d - (a_0 T_0 + \dots + a_{d-1} T_{d-1})\|$ 的正交投影证明 | [M2 · H3 Q4 Chebyshev 加权最佳逼近](/modules/m2-interpolation-approx#hw3-q4) | `计算方法3-2026Fall.pdf` P23–27 |
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/b/b7/Computational_Method_Fall_2026_Assignments_1.pdf)　·　[本次解析](/files/homework.pdf#page=4)
 
-## Homework #4（全 10 题 · 跨越 M2 / M3 / M4 / M5） {#a4}
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [莫比乌斯变换不动点与迭代收敛 · p.4](/files/homework.pdf#page=4) | [第 1 章](/read/01-roots) |
+| Q2 | [根的扰动敏感度与 Wilkinson 多项式 · p.6](/files/homework.pdf#page=6) | [第 1 章](/read/01-roots) |
+| Q3 | [双压缩映射任意混合迭代的一致指数收缩 · p.8](/files/homework.pdf#page=8) | [第 1 章](/read/01-roots) |
+| Q4 | [g'(r)=0 时的不动点局部二次收敛 · p.10](/files/homework.pdf#page=10) | [第 1 章](/read/01-roots) |
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A4 Q1** | $\|x\|$ 在 $[-1,1]$ 上无穷范数最优线性逼近 $P_1^*(x)=\frac{1}{2}$，以及严格证明 $\|T_n'\|_\infty = n^2$ | [M2 · H4 Q1 $\|x\|$ 最优逼近与 $\|T_n'\|_\infty=n^2$](/modules/m2-interpolation-approx#hw4-q1) | `计算方法3-2026Fall.pdf` P9–18 |
-| **A4 Q2** | 多项式纠错码（Reed–Solomon 思想）唯一恢复 $d$ 次多项式的充要条件 $n \ge d + 2k + 1$ | [M2 · H4 Q2 多项式纠错码下界](/modules/m2-interpolation-approx#hw4-q2) | `计算方法2-2026Fall.pdf` P22–31 |
-| **A4 Q3** | 实对称矩阵幂法收敛速率界 $\min_{\pm}\|x_k-(\pm v_1)\|_2 \le C\|\lambda_2/\lambda_1\|^k$ 与带位移反幂法求 $v_2$ | [M4 · H4 Q3 幂法界与位移反幂法](/modules/m4-eigen-svd#hw4-q3) | `计算方法7` P26–33；`计算方法9(Fall)` P5–9 |
-| **A4 Q4** | 总体最小二乘法（TLS）转化为秩 $\le n$ 矩阵逼近，用 SVD 与 Eckart–Young–Mirsky 导出闭式解 $x_{\mathrm{TLS}}$ | [M4 · H4 Q4 总体最小二乘 TLS](/modules/m4-eigen-svd#hw4-q4) | `计算方法8-2026Fall.pdf` P22–26 |
-| **A4 Q5** | 矩阵范数不等式链：$\|A\|_2\le\|A\|_F\le\sqrt{\mathrm{rank}(A)}\|A\|_2$、$\mathrm{cond}_2(A)\ge 1$、$\|AB\|_F$ 双上界 | [M3 · H4 Q5 矩阵范数核心不等式](/modules/m3-linear-systems#hw4-q5) | `计算方法6-2026Fall.pdf` P9–13 |
-| **A4 Q6** | $A^\top A=LL^\top$ Cholesky 分解与 QR 关系，以及修改 Gram–Schmidt 构造 $A = RQ$ 分解 | [M3 · H4 Q6 Cholesky-QR 与 $RQ$ 分解](/modules/m3-linear-systems#hw4-q6) | `计算方法4` P17–21；`计算方法7` P7–8 |
-| **A4 Q7** | $L_1$ 范数软阈值算子与非平方 $L_2$ 范数正则化 $\min\frac{1}{2}\|x-v\|_2^2+\lambda\|x\|_2$ 闭式解 | [M5 · H4 Q7 $L_1$/$L_2$ 正则化闭式解](/modules/m5-opt-ad-cg#hw4-q7) | `计算方法10(Fall)` P40；`计算方法9` P11–16 |
-| **A4 Q8** | 排序的稳定性（Stability of Sorting）：证明 $\|\mathrm{sort}(X)-\mathrm{sort}(Y)\|_2\le\|X-Y\|_2$ 与 $L_1$ 版本 | [M2 · H4 Q8 排序在 $L_2$/$L_1$ 下稳定性](/modules/m2-interpolation-approx#hw4-q8) | `计算方法3-2026Fall.pdf` P26–27 |
-| **A4 Q9** | Stable Rank $\frac{\|A\|_F^2}{\|A\|_2^2}$ 的秩-1、正交列、区间 $[1,n]$ 与 $\le \mathrm{rank}(A)$ 四项证明 | [M4 · H4 Q9 Stable Rank 性质与上界](/modules/m4-eigen-svd#hw4-q9) | `计算方法8-2026Fall.pdf` P18–23 |
-| **A4 Q10** | Schulz 矩阵求逆迭代 $X_{k+1}=X_k(2I-AX_k)$ 残差二次递推 $R_{k+1}=R_k^2$、收敛性与计算优势 | [M5 · H4 Q10 Schulz 矩阵求逆迭代](/modules/m5-opt-ad-cg#hw4-q10) | `计算方法1` P35；`计算方法9` P2–8 |
+## 第 2 次　牛顿法、插值与正交化 {#a2}
 
-<a id="a3-a5"></a><a id="a5-a6"></a>
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/3/34/Computational_Method_Fall_2026_Assignments_2.pdf)　·　[本次解析](/files/homework.pdf#page=12)
 
-## Homework #5（全 4 题 · 跨越 M3 / M4 / M5） {#a5}
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [IEEE-754 Newton-Raphson 无除法求 1/a · p.12](/files/homework.pdf#page=12) | [第 1 章](/read/01-roots) |
+| Q2 | [多项式导数零点与实根隔离算法 · p.14](/files/homework.pdf#page=14) | [第 1 章](/read/01-roots) |
+| Q3 | [Chebyshev 多项式换基矩阵、线性张成与带权正交基 · p.16](/files/homework.pdf#page=16) | [第 2 章](/read/02-interpolation) |
+| Q4 | [[-1,1] 积分内积下 {1,x,x²,x³} 的 Gram–Schmidt 正交化 · p.19](/files/homework.pdf#page=19) | [第 3 章](/read/03-approximation) |
+| 附加题 | [有限域 GF(p) 上至多 k 处错误的检错码与最优下界 · p.20](/files/homework.pdf#page=20) | [第 2 章](/read/02-interpolation) |
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A5 Q1** | 实对称矩阵的奇异值与特征值关系（$\sigma_i=\|\lambda_i\|$），以及一般矩阵不成立的反例证伪 | [M4 · H5 Q1 奇异值与特征值关系](/modules/m4-eigen-svd#hw5-q1) | `计算方法7` P11；`计算方法8` P5–14 |
-| **A5 Q2** | 共轭梯度法第一步：$A$-范数下 $x_1\in\mathrm{span}\{b\}$ 闭式解，与 $2$-范数不可计算性的对比 | [M5 · H5 Q2 共轭梯度第一步范数对比](/modules/m5-opt-ad-cg#hw5-q2) | `计算方法9-2026.pdf` P24–26 |
-| **A5 Q3** | 辨析“$\det(A)\approx 0$（非零）$\implies$ 条件数一定非常大”的真伪（反例 $\varepsilon I_2$ 与逆命题警示） | [M3 · H5 Q3 行列式与条件数辨析](/modules/m3-linear-systems#hw5-q3) | `计算方法6-2026Fall.pdf` P10–13 |
-| **A5 Q4** | 双最大模特征值（$\lambda_1=\lambda_2$ vs $\lambda_1=-\lambda_2$）时幂迭代的收敛与周期震荡行为 | [M4 · H5 Q4 双主特征值幂迭代行为](/modules/m4-eigen-svd#hw5-q4) | `计算方法7-2026Fall.pdf` P26–28 |
+## 第 3 次　从拟合到傅里叶变换 {#a3}
 
-## Homework #6（全 4 题 · 归属 M6） {#a6}
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/2/28/Computational_Method_Fall_2026_Assignments_3.pdf)　·　[本次解析](/files/homework.pdf#page=23)
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A6 Q1** | 归一化拉普拉斯 $\mathcal{L} = I - D^{-1/2}AD^{-1/2}$ 的 1D/2D 谱图嵌入与加权瑞利商 | [M6 · H6 Q1 谱图嵌入与加权瑞利商](/modules/m6-spectral-graph#hw6-q1) | `计算方法11-2026.pdf` P10–14, P19–21；`L7` P18–20 |
-| **A6 Q2** | 邻接矩阵最大特征值 $\alpha_1 \ge d_{\text{avg}}$ 证明与独立数下界 $\mathrm{ind}(G) \ge \frac{\|V\|}{\lfloor \alpha_1\rfloor + 1}$ 算法 | [M6 · H6 Q2 邻接谱下界与独立数](/modules/m6-spectral-graph#hw6-q2) | `计算方法11-2026.pdf` P6；`L7` P18–19 |
-| **A6 Q3** | 环图 $C_n$ 上 Lazy Random Walk 特征值、稳态分布、$\lambda_2 = 1-\Theta(1/n^2)$ 与混合时间上界 | [M6 · H6 Q3 环图混合时间分析](/modules/m6-spectral-graph#hw6-q3) | `计算方法11-2026.pdf` P22–28；`L10` P5–23；`L5` P7–10 |
-| **A6 Q4** | 拉普拉斯 $L=D-A$ 的多项式伪逆 $p(L)$ 证明与由 $\ker(L)$ 任意基求所有连通分量 | [M6 · H6 Q4 拉普拉斯伪逆与连通分量](/modules/m6-spectral-graph#hw6-q4) | `计算方法11-2026.pdf` P10–14；`L7` P11–13, P23–24；`L9` P2–7 |
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [切比雪夫多项式参数拟合与最小二乘建模 · p.23](/files/homework.pdf#page=23) | [第 3 章](/read/03-approximation) |
+| Q2 | [行满秩右伪逆、最小 2-范数解与向量范数等价性 · p.25](/files/homework.pdf#page=25) | [第 7 章](/read/07-svd) |
+| Q3 | [模 5 有限域上的快速傅里叶变换（FFT）与多项式乘法 · p.27](/files/homework.pdf#page=27) | [第 4 章](/read/04-fourier) |
+| Q4 | [Chebyshev 加权内积下的最佳低次逼近 · p.30](/files/homework.pdf#page=30) | [第 3 章](/read/03-approximation) |
 
-## Homework #7（2 道练习 · 不计分，无需提交） {#a7}
+## 第 4 次　逼近、矩阵与优化 {#a4}
 
-| 题号 | 核心考题 | 对应讲义直达 | 对应原课件 |
-|---|---|---|---|
-| **A7 Q1** | 用单位电流叠加和电势最大值原理证明等效电阻满足三角不等式 | [M7 · H7 Q1 等效电阻](/modules/m7-resistance-lp#hw7-q1) | `计算方法12-2026.pdf` P5–10、P16 |
-| **A7 Q2** | 引入辅助变量，将直线拟合的绝对误差之和最小化写成线性规划 | [M7 · H7 Q2 绝对误差拟合](/modules/m7-resistance-lp#hw7-q2) | `计算方法13-2026Fall.pdf` P5–6 |
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/1/11/Computational_Method_Fall_2026_Assignments_4_v3.pdf)　·　[本次解析](/files/homework.pdf#page=32)
+
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [&#124;x&#124; 最优线性一致逼近与 ‖Tₙ'‖∞ = n² 严格证明 · p.32](/files/homework.pdf#page=32) | [第 3 章](/read/03-approximation) |
+| Q2 | [多项式纠错码唯一解码充要条件 n ≥ d + 2k + 1 · p.34](/files/homework.pdf#page=34) | [第 2 章](/read/02-interpolation) |
+| Q3 | [幂法收敛速率界与带位移反幂法求次主特征向量 v₂ · p.37](/files/homework.pdf#page=37) | [第 6 章](/read/06-spectrum) |
+| Q4 | [总体最小二乘（Total Least Squares）与 SVD 闭式解 · p.39](/files/homework.pdf#page=39) | [第 7 章](/read/07-svd) |
+| Q5 | [Frobenius 范数与算子 2-范数核心不等式链 · p.42](/files/homework.pdf#page=42) | [第 7 章](/read/07-svd) |
+| Q6 | [Cholesky 分解与 QR 的联系及 A = RQ 分解构造 · p.44](/files/homework.pdf#page=44) | [第 5 章](/read/05-systems) |
+| Q7 | [L₁ 软阈值与非平方 L₂ 正则化的精确闭式解 · p.47](/files/homework.pdf#page=47) | [第 12 章](/read/12-optimization) |
+| Q8 | [排序的稳定性（Stability of Sorting） · p.50](/files/homework.pdf#page=50) | [第 3 章](/read/03-approximation) |
+| Q9 | [Stable Rank 的四个基本性质与秩上界 · p.52](/files/homework.pdf#page=52) | [第 7 章](/read/07-svd) |
+| Q10 | [Schulz 矩阵求逆迭代法：残差递推、收敛性与优势 · p.54](/files/homework.pdf#page=54) | [第 8 章](/read/08-iteration) |
+
+## 第 5 次　奇异值与迭代法 {#a5}
+
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/f/ff/Computational_Method_Fall_2026_Assignments_5_v2.pdf)　·　[本次解析](/files/homework.pdf#page=57)
+
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [实对称矩阵奇异值与特征值的关系及一般矩阵反例 · p.57](/files/homework.pdf#page=57) | [第 7 章](/read/07-svd) |
+| Q2 | [共轭梯度法第一步：A-范数 vs 2-范数最优解与可计算性 · p.58](/files/homework.pdf#page=58) | [第 8 章](/read/08-iteration) |
+| Q3 | [行列式接近 0 是否意味着条件数一定很大？ · p.60](/files/homework.pdf#page=60) | [第 7 章](/read/07-svd) |
+| Q4 | [双最大模特征值（λ₁ = λ₂ 与 λ₁ = −λ₂）下的幂迭代行为 · p.61](/files/homework.pdf#page=61) | [第 6 章](/read/06-spectrum) |
+
+## 第 6 次　谱图论与随机游走 {#a6}
+
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/f/f7/Computational_Method_Fall_2026_Assignments_6.pdf)　·　[本次解析](/files/homework.pdf#page=65)
+
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [归一化拉普拉斯与 1D / 2D 谱图嵌入 · p.65](/files/homework.pdf#page=65) | [第 9 章](/read/09-graph) |
+| Q2 | [邻接矩阵最大特征值下界与独立数构造算法 · p.67](/files/homework.pdf#page=67) | [第 9 章](/read/09-graph) |
+| Q3 | [环图 Cₙ 上的 Lazy Random Walk 与混合时间 · p.68](/files/homework.pdf#page=68) | [第 10 章](/read/10-walk) |
+| Q4 | [拉普拉斯多项式伪逆 p(L) 与由 ker(L) 基求连通分量 · p.71](/files/homework.pdf#page=71) | [第 9 章](/read/09-graph) |
+
+## 第 7 次　电路与线性规划 {#a7}
+
+[作业原卷](https://tcs.nju.edu.cn/wiki/images/f/fd/Computational_Method_Fall_2026_Assignments_7.pdf)　·　[本次解析](/files/homework.pdf#page=74)
+
+| 题号 | 内容 | 回看正文 |
+|---|---|---|
+| Q1 | [等效电阻的三角不等式与电势最大值原理 · p.74](/files/homework.pdf#page=74) | [第 11 章](/read/11-circuit) |
+| Q2 | [绝对误差最小的直线拟合与线性规划 · p.75](/files/homework.pdf#page=75) | [第 13 章](/read/13-lp) |

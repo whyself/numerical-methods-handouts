@@ -1,0 +1,47 @@
+/* 延续《密码学原理》讲义的暖纸底色、砖红主色与绿色综合图例。颜色变量由 custom.css 统一定义。 */
+:root{
+  --book-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+}
+.vp-doc h1,.vp-doc h2,.VPNavBarTitle .title{font-family:var(--book-serif);font-weight:700;letter-spacing:.015em}
+.VPNavBarTitle .title{font-size:21px}
+.vp-doc h1 {font-size:clamp(29px,3vw,38px);line-height:1.44;margin-bottom:24px}
+.vp-doc h2 {margin-top:48px;font-size:clamp(23px,2vw,27px);line-height:1.54;padding-top:32px}
+.vp-doc h3{font-size:19px;line-height:1.6}
+.vp-doc p,.vp-doc li{font-size:17px;line-height:2.0;overflow-wrap:break-word}
+.vp-doc p{margin:19px 0}
+.vp-doc .lec-kicker{color:var(--accent);margin-bottom:12px;letter-spacing:.12em}
+.vp-doc h1+p{font-size:18px;color:var(--ink-2)}
+.vp-doc mjx-container:not([display]){display:inline-block;vertical-align:middle;max-width:100%;padding:2px 0;line-height:1.65}
+.vp-doc mjx-container[display=true]{display:block;width:auto;padding:12px 0;overflow:auto;text-align:center}
+.vp-doc mjx-container svg{max-width:none}
+.vp-doc .widget p,.vp-doc .widget li,.vp-doc .card p{font-size:15px;line-height:1.8}
+.vp-doc .widget .widget-note{font-size:14px;color:var(--ink-2)}
+.vp-doc .widget svg:not(mjx-container svg){max-width:100%}
+.vp-doc .widget input[type=range]{max-width:100%;min-width:0}
+.vp-doc .widget .ctrl label{flex-wrap:wrap;max-width:100%}
+.vp-doc .widget .widget-b{overflow-x:auto}
+.vp-doc a{text-underline-offset:.23em}
+.vp-doc .downloads{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 25px}
+.vp-doc .downloads a{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;background:var(--accent);color:#fff;text-decoration:none;border-radius:7px;font-size:14px;font-weight:600}
+.vp-doc .downloads a:hover{filter:brightness(1.08)}
+.vp-doc .src{white-space:normal;line-height:1.3}
+.vp-doc table{width:100%;line-height:1.65}
+.vp-doc th,.vp-doc td{padding:10px 12px}
+.vp-doc th:first-child,.vp-doc td:first-child,.vp-doc td:last-child{white-space:nowrap}
+.vp-doc .book-note{border-left:3px solid var(--ex);background:var(--ex-bg);border-radius:0 10px 10px 0;padding:14px 20px;margin:18px 0 30px}
+.vp-doc .book-note p{margin:6px 0;font-size:16px;line-height:1.95}
+.vp-doc .book-note strong{color:var(--ex)}
+.vp-doc details>summary{cursor:pointer;line-height:1.75;color:var(--ex);font-weight:600}
+.vp-doc .details{background:var(--bg2);font-size:16px;overflow:auto}
+.vp-doc .details p{font-size:16px}
+@media(max-width:680px){
+  .vp-doc p,.vp-doc li,.vp-doc h1+p{font-size:16px;line-height:1.93}
+  .vp-doc h2{margin-top:32px;padding-top:24px}
+  .vp-doc .widget-b{padding:12px}
+  .vp-doc .widget .stat{min-width:92px;padding:5px 8px}
+  .vp-doc .widget input[type=range]{width:130px}
+  .vp-doc th,.vp-doc td{padding:8px 6px;font-size:14px}
+  .vp-doc .book-note{padding:10px 14px}
+}
+@media(min-width:1280px){.VPDoc.has-aside .content-container {max-width:760px!important}}
+@media print{.vp-doc details>*{display:block!important}.vp-doc h2,.vp-doc h3{break-after:avoid}}

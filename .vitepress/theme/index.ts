@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
 import './custom.css'
+import './book.css'
 
 const modules = import.meta.glob('./components/*.vue', { eager: true }) as Record<string, any>
 
