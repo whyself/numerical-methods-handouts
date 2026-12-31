@@ -33,11 +33,14 @@ function parseTitle(info: string, md: any) {
   }
 }
 
+const base = process.env.VITEPRESS_BASE || '/'
+
 export default defineConfig({
   lang: 'zh-CN',
   title: '计算方法',
   description: '南京大学《计算方法 (Fall 2026)》· 从三个读数开始，学习插值与拟合、特征值与随机游走、最优化与线性规划。',
-  base: process.env.VITEPRESS_BASE || '/',
+  base,
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg?v=2` }]],
   cleanUrls: true,
   srcExclude: ['AUTHORING.md', 'README.md', 'VIDEO_REFERENCES.md', 'manim/**'],
   lastUpdated: true,
